@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Baran & Kerime - Düğün Davetiyemiz</title>
+<link href="https://googleapis.com" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0809;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;color:#f4e8d1;padding:15px;overflow-x:hidden}
+.m-btn{position:fixed;top:14px;right:14px;z-index:100;background:#6e1024;color:#f5d77f;border:1.5px solid #d4af37;border-radius:50%;width:44px;height:44px;font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 15px rgba(0,0,0,.8)}
+
+/* Zarfın Kameraya Yaklaşma Animasyonu */
+.stage{position:relative;width:100%;max-width:400px;margin-top:60px;display:flex;flex-direction:column;align-items:center;animation:zoomIn 1.3s ease-out forwards}
+@keyframes zoomIn{0%{transform:scale(0.3) translateY(80px);opacity:0}100%{transform:scale(1) translateY(0);opacity:1}}
+
+/* Sağ Üst Yüzük Kutusu */
+.rbox{position:absolute;top:-70px;right:10px;width:62px;height:62px;background:radial-gradient(circle,#7a0e26,#38030e);border-radius:14px;transform:rotate(20deg);border:1.5px solid #59081a;box-shadow:0 10px 20px rgba(0,0,0,.9);display:flex;align-items:center;justify-content:center;z-index:2}
+.rslot{width:40px;height:40px;background:#210208;border-radius:9px;display:flex;align-items:center;justify-content:center;gap:3px}
+.ring{width:12px;height:20px;border:2px solid #f5d77f;border-radius:50%}
+
+/* Zarf Gövdesi ve Üçgen Kapak */
+.env{position:relative;width:90%;height:550px;z-index:3;cursor:pointer}
+.eback{position:absolute;inset:0;background:linear-gradient(135deg,#660b1f,#38030e);border-radius:6px;box-shadow:0 25px 50px rgba(0,0,0,.95);border:1px solid rgba(212,175,55,.4)}
+
+/* Otomatik Yukarı Açılan Üçgen Kapak */
+.eflap{position:absolute;top:0;left:0;width:100%;height:185px;background:linear-gradient(180deg,#85112a,#4a0514);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;z-index:5;border-top:2px solid #d4af37;animation:openFlap 1.2s ease-in-out 1.4s forwards}
+@keyframes openFlap{0%{transform:rotateX(0deg);z-index:5}100%{transform:rotateX(180deg);z-index:1}}
+
+/* Altın Varak Çiçek İşlemeli Ön Cep */
+.efront{position:absolute;bottom:0;left:0;width:100%;height:78%;background:linear-gradient(160deg,#8c142e,#540617);clip-path:polygon(0 0,50% 25%,100% 0,100% 100%,0 100%);border-radius:0 0 6px 6px;z-index:4;box-shadow:inset 0 0 30px rgba(0,0,0,.5);animation:fadeFront .8s ease 2.1s forwards}
+@keyframes fadeFront{to{opacity:0;pointer-events:none}}
+
+/* Ortadaki Altın Mühür */
+.seal{position:absolute;top:155px;left:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 30% 28%,#ffe699,#cfa02d 55%,#7d560b);box-shadow:0 5px 15px rgba(0,0,0,.85);z-index:6;display:flex;align-items:center;justify-content:center;border:2px solid #b3841e;font-family:'Cinzel',serif;font-weight:700;font-size:1.05rem;color:#422904;animation:fadeSeal .5s ease 1.5s forwards}
+@keyframes fadeSeal{to{opacity:0;transform:translate(-50%,-50%) scale(.5);pointer-events:none}}
+
+/* Zarfın İçinden Yükselen Davetiye Kartı */
+.card{position:absolute;top:10px;left:3%;width:94%;height:535px;background:linear-gradient(180deg,#fffdf9,#f6ecda);color:#4a101d;border-radius:6px;padding:14px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;border:2px solid #d4af37;box-shadow:0 15px 40px rgba(0,0,0,.9);z-index:2;opacity:0;transform:translateY(40px) scale(.92);animation:slideCard 1.2s cubic-bezier(.22,1,.36,1) 2s forwards}
+@keyframes slideCard{to{opacity:1;transform:translateY(-15px) scale(1);z-index:7}}
+
+.photo{width:100%;height:235px;border-radius:4px;border:2px solid #d4af37;overflow:hidden;background:#2b0710}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
+.names{font-family:'Great Vibes',cursive;font-size:2.65rem;color:#6b0f24;line-height:1;margin:5px 0 2px}
+.sub{font-size:.94rem;color:#4a252d;line-height:1.3;margin-bottom:4px}
+.box{width:100%;background:rgba(107,15,36,.06);border-top:1px solid rgba(212,175,55,.55);border-bottom:1px solid rgba(212,175,55,.55);padding:8px 5px;margin-bottom:6px}
+.row{font-size:1.02rem;font-weight:600;color:#5a0b1d;margin:2px 0}
+.lbl{font-family:'Cinzel',serif;font-size:.68rem;letter-spacing:1.5px;color:#8c6239;display:block}
+.btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;background:linear-gradient(135deg,#750e25,#4a0615);color:#f4e8d1;text-decoration:none;font-family:'Cinzel',serif;font-size:.8rem;font-weight:600;letter-spacing:1.5px;padding:11px;border-radius:25px;border:1.5px solid #d4af37}
+.mhint{margin-top:8px;font-size:.88rem;color:#e5c158;letter-spacing:1px;text-align:center}
+</style>
+</head>
+<body onclick="playM()">
+<audio id="bgM" src="https://catbox.moe" loop preload="auto"></audio>
+<button class="m-btn" id="mBtn" onclick="togM(event)">🔇</button>
+<div class="stage">
+  <div class="rbox"><div class="rslot"><div class="ring"></div><div class="ring"></div></div></div>
+  <div class="env" onclick="playM()">
+    <div class="eback"></div>
+    <div class="eflap"></div>
+    <div class="seal">B&K</div>
+    <div class="efront"></div>
+    <div class="card">
+      <div class="photo"><img src="https://ibb.co" alt="Baran ve Kerime"></div>
+      <h1 class="names">Baran & Kerime</h1>
+      <p class="sub">Bu mutlu günümüzde sizleri de aramızda görmekten onur duyarız.</p>
+      <div class="box">
+        <div class="row"><span class="lbl">TARİH & SAAT</span>24 Nisan 2027 • Saat 20:00</div>
+        <div class="row" style="margin-top:4px"><span class="lbl">DÜĞÜN SALONU</span>Aşkı Yakut Düğün Salonu<div style="font-size:.86rem;font-weight:400;color:#5c2b35">Turgutlu / Manisa</div></div>
+      </div>
+      <a href="https://google.com" target="_blank" class="btn">📍 SALON KONUMUNU AÇ</a>
+    </div>
+  </div>
+</div>
+<div class="mhint" id="mh">🎵 Müziği başlatmak için ekrana dokunun</div>
+<script>
+const m=document.getElementById('bgM'),b=document.getElementById('mBtn'),h=document.getElementById('mh');let p=false;
+function playM(){if(!p){m.play().then(()=>{p=true;b.textContent='🔊';h.style.display='none'}).catch(()=>{})}}
+function togM(e){e.stopPropagation();if(p){m.pause();b.textContent='🔇';p=false}else{m.play();b.textContent='🔊';p=true;h.style.display='none'}}
+window.onload=playM;
+</script>
+</body>
+</html>
